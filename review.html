@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave a Review — A & H Tiling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a2332;
+      --accent: #c8973a;
+      --accent-light: #dba94e;
+      --bg: #f7f6f2;
+      --text: #252525;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--primary);
+      padding: 0;
+      width: 100%;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.5rem;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-logo em { color: var(--accent); font-style: normal; }
+
+    .nav-back {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .nav-back:hover { color: var(--accent); }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .review-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 3.5rem 3rem;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--primary) 0%, #243447 100%);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.75rem;
+    }
+
+    .review-card h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+      line-height: 1.15;
+    }
+
+    .review-card > p {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      line-height: 1.65;
+      margin-bottom: 2.5rem;
+      max-width: 380px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stars-label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .star-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 2.8rem;
+      cursor: pointer;
+      color: #ddd;
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+      padding: 0.25rem;
+    }
+
+    .star-btn:hover,
+    .star-btn.active {
+      color: var(--accent);
+    }
+
+    .star-btn:hover { transform: scale(1.15); }
+
+    .star-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-height: 1.2rem;
+      margin-bottom: 1.75rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-go {
+      display: none;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1rem;
+      border-radius: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-go.visible { display: block; }
+
+    .btn-go:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(200,151,58,0.42);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: rgba(0,0,0,0.3);
+      font-size: 0.8rem;
+    }
+
+    footer a { color: rgba(0,0,0,0.4); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 560px) {
+      .review-card { padding: 2.5rem 1.75rem; }
+      .review-card h1 { font-size: 1.6rem; }
+      .star-btn { font-size: 2.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">A <em>&</em> H Tiling</a>
+      <a href="index.html" class="nav-back">&larr; Back to site</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="review-card">
+      <div class="card-icon">⭐</div>
+      <h1>How Did We Do?</h1>
+      <p>We'd love to hear about your experience with A &amp; H Tiling. Select your rating below — it only takes a moment.</p>
+
+      <div class="stars-label">Your Rating</div>
+      <div class="star-row" id="starRow">
+        <button class="star-btn" data-value="1" aria-label="1 star">★</button>
+        <button class="star-btn" data-value="2" aria-label="2 stars">★</button>
+        <button class="star-btn" data-value="3" aria-label="3 stars">★</button>
+        <button class="star-btn" data-value="4" aria-label="4 stars">★</button>
+        <button class="star-btn" data-value="5" aria-label="5 stars">★</button>
+      </div>
+      <div class="star-hint" id="starHint">Select a star to rate your experience</div>
+      <button class="btn-go" id="goBtn">Continue &rarr;</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 A &amp; H Tiling &middot; <a href="index.html">Back to website</a></p>
+  </footer>
+
+  <script>
+    const hints = ['', 'We\'re sorry to hear that — let us know how we can improve.', 'Thank you — we\'d love to hear your thoughts.', 'Thanks for the rating — we appreciate your feedback.', 'Great to hear — please share your experience on Google!', 'Amazing! Please share your experience on Google!'];
+    const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJXXXXXXXXXXXXXXXXXXXX';
+
+    let selected = 0;
+    const stars = document.querySelectorAll('.star-btn');
+    const hint = document.getElementById('starHint');
+    const goBtn = document.getElementById('goBtn');
+
+    stars.forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        const val = parseInt(btn.dataset.value);
+        stars.forEach(s => s.style.color = parseInt(s.dataset.value) <= val ? 'var(--accent)' : '#ddd');
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        stars.forEach(s => s.style.color = parseInt(s.dataset.value) <= selected ? 'var(--accent)' : '#ddd');
+      });
+
+      btn.addEventListener('click', () => {
+        selected = parseInt(btn.dataset.value);
+        stars.forEach(s => {
+          s.classList.toggle('active', parseInt(s.dataset.value) <= selected);
+          s.style.color = parseInt(s.dataset.value) <= selected ? 'var(--accent)' : '#ddd';
+        });
+        hint.textContent = hints[selected];
+        goBtn.classList.add('visible');
+
+        if (selected >= 4) {
+          goBtn.textContent = 'Leave a Google Review ★';
+        } else {
+          goBtn.textContent = 'Share Your Feedback →';
+        }
+      });
+    });
+
+    goBtn.addEventListener('click', () => {
+      if (selected >= 4) {
+        window.location.href = GOOGLE_REVIEW_URL;
+      } else {
+        window.location.href = `private.html?rating=${selected}`;
+      }
+    });
+  </script>
+</body>
+</html>

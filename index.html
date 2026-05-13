@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A & H Tiling — Expert Tilers in Christchurch</title>
+  <meta name="description" content="A & H Tiling — professional tile installation for bathrooms, kitchens, floors, and outdoor spaces in Christchurch, NZ. Call +64 274 962 772 for a free quote.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a2332;
+      --primary-light: #243447;
+      --accent: #c8973a;
+      --accent-light: #dba94e;
+      --bg: #f7f6f2;
+      --bg-dark: #0f1720;
+      --text: #252525;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.07);
+      --shadow: 0 4px 24px rgba(0,0,0,0.1);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.15);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(15, 23, 32, 0.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.25);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.5rem;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-logo em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.6rem 1.35rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(200,151,58,0.45);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(15,23,32,0.92) 0%, rgba(15,23,32,0.72) 55%, rgba(15,23,32,0.45) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding: 2rem 1.5rem;
+      margin-left: 6vw;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(200,151,58,0.18);
+      border: 1px solid rgba(200,151,58,0.4);
+      color: var(--accent-light);
+      padding: 0.38rem 1rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 6.5vw, 5.2rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.06;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.72;
+      max-width: 480px;
+      font-weight: 300;
+      margin-bottom: 2.25rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-solid {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.9rem 2.1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-solid:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(200,151,58,0.5);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.45);
+      color: #fff;
+      padding: 0.9rem 2.1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 3.5rem;
+      right: 6vw;
+      z-index: 2;
+      display: flex;
+      gap: 3rem;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-top: 0.3rem;
+      display: block;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 7rem 1.5rem;
+      background: var(--bg);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.8px;
+      margin-bottom: 1rem;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      border: 1px solid rgba(0,0,0,0.07);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.68;
+    }
+
+    /* ── ABOUT / DARK ── */
+    .about {
+      background: var(--primary);
+      padding: 8rem 1.5rem;
+      clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+      margin: -3rem 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-col {
+      position: relative;
+    }
+
+    .about-img-col img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+
+    .about-img-col::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 2px solid rgba(200,151,58,0.25);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -1.25rem;
+      right: -1.25rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(200,151,58,0.4);
+    }
+
+    .about-badge .n { font-size: 2.2rem; display: block; line-height: 1; }
+    .about-badge .l { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.2px; opacity: 0.9; }
+
+    .about-text .eyebrow { color: var(--accent); }
+
+    .about-text .section-title { color: #fff; }
+
+    .about-text p {
+      color: rgba(255,255,255,0.72);
+      line-height: 1.78;
+      margin-bottom: 1.1rem;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.95rem;
+    }
+
+    .check-item::before {
+      content: '✓';
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      background: rgba(200,151,58,0.18);
+      border: 1px solid rgba(200,151,58,0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    /* ── GALLERY ── */
+    .gallery {
+      padding: 8rem 1.5rem 7rem;
+      background: var(--bg);
+      position: relative;
+      z-index: 2;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr;
+      grid-template-rows: 270px 270px;
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: var(--radius);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,23,32,0.55) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews {
+      background: var(--primary-light);
+      padding: 7rem 1.5rem;
+    }
+
+    .reviews .eyebrow { color: var(--accent); }
+    .reviews .section-title { color: #fff; }
+    .reviews .section-body { color: rgba(255,255,255,0.6); }
+
+    .rating-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: rgba(200,151,58,0.12);
+      border: 1px solid rgba(200,151,58,0.28);
+      padding: 0.55rem 1.3rem;
+      border-radius: 50px;
+      margin-bottom: 2.5rem;
+    }
+
+    .rating-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stars { color: var(--accent); font-size: 1rem; letter-spacing: 2px; }
+
+    .rating-sub {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.82rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .review-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.1rem;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-weight: 600;
+      color: #fff;
+      font-size: 0.93rem;
+      display: block;
+    }
+
+    .reviewer-date {
+      color: rgba(255,255,255,0.42);
+      font-size: 0.78rem;
+    }
+
+    .review-stars { color: var(--accent); font-size: 0.88rem; letter-spacing: 1.5px; }
+
+    .review-text {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.93rem;
+      line-height: 1.72;
+    }
+
+    .reviews-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 8rem 1.5rem;
+      background: var(--bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info .section-title { margin-bottom: 1rem; }
+
+    .contact-info > p {
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 400px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .detail-icon {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .detail-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.1rem;
+      color: var(--text);
+    }
+
+    .detail-val {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    a.detail-val:hover { color: var(--accent); }
+
+    .contact-form-wrap {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .contact-form-wrap h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 1.75rem;
+      letter-spacing: -0.3px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border: 1.5px solid rgba(0,0,0,0.1);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(200,151,58,0.13);
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7280' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .form-group textarea { min-height: 115px; resize: vertical; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 1rem;
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+      margin-top: 0.25rem;
+    }
+
+    .form-submit:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(200,151,58,0.42);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    /* Success banner */
+    .success-banner {
+      display: none;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 1.25rem 1.75rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .success-banner.show { display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-dark);
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+
+    .footer-logo em { color: var(--accent); font-style: normal; }
+
+    .footer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-nav-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-nav a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover { color: var(--accent); }
+
+    .footer-contact-col { text-align: right; }
+
+    .footer-contact-col a {
+      display: block;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+      transition: color 0.2s;
+    }
+
+    .footer-contact-col a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 1.75rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-bottom p {
+      color: rgba(255,255,255,0.28);
+      font-size: 0.8rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-up.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+      .about { clip-path: none; margin: 0; padding: 5rem 1.5rem; }
+
+      .about-img-col img { height: 360px; }
+      .about-img-col::before { display: none; }
+      .about-badge { bottom: 0.75rem; right: 0.75rem; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 220px;
+      }
+
+      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+
+      .hero-stats { display: none; }
+
+      .footer-top { flex-direction: column; }
+      .footer-contact-col { text-align: left; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-content { margin-left: 0; padding: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gallery-item { height: 240px; }
+      .gallery-item:first-child { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">A <em>&</em> H Tiling</a>
+      <a href="#contact" class="nav-cta">Free Quote</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-pill">📍 Christchurch, Canterbury</div>
+      <h1>Quality <em>Tiling</em><br>You Can Trust</h1>
+      <p class="hero-sub">Expert tile installation for bathrooms, kitchens, floors, and outdoor spaces — delivered with care and precision across Christchurch.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn-solid">Get a Free Quote &rarr;</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">10+</span>
+        <span class="stat-lbl">Years Experience</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">500+</span>
+        <span class="stat-lbl">Projects Complete</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4★</span>
+        <span class="stat-lbl">Google Rating</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <p class="eyebrow fade-up">What We Do</p>
+      <h2 class="section-title fade-up">Tiling Solutions<br>for Every Space</h2>
+      <p class="section-body fade-up">From a single splashback to a full bathroom renovation — A &amp; H Tiling handles projects of all sizes across Christchurch with quality workmanship every time.</p>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <div class="service-icon">🛁</div>
+          <h3>Bathroom Tiling</h3>
+          <p>Full bathroom transformations — shower enclosures, walls, floors, and niches. Proper waterproofing included before any tile goes down.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🍳</div>
+          <h3>Kitchen Splashbacks</h3>
+          <p>Sharp, clean splashback installs in ceramic, stone, or glass tile. We work around benchtops and appliances with precision.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🏠</div>
+          <h3>Floor Tiling</h3>
+          <p>Porcelain, ceramic, and stone floors laid level and square. Suitable for any room — hallways, living areas, laundries, and more.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🌿</div>
+          <h3>Outdoor & Alfresco</h3>
+          <p>Weather-resistant outdoor tiling for patios, decks, and pool surrounds. Slip-rated tiles available — built to handle Canterbury conditions.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">💧</div>
+          <h3>Waterproofing</h3>
+          <p>We apply membrane waterproofing to all wet areas before tiling — done right the first time to prevent water damage down the track.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🔧</div>
+          <h3>Repairs & Regrouting</h3>
+          <p>Cracked or lifting tiles, failed grout, or water-damaged areas — we fix it neatly and match your existing tile where possible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-col fade-up">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Professional tiler at work in Christchurch — A & H Tiling">
+          <div class="about-badge">
+            <span class="n">10+</span>
+            <span class="l">Years in<br>Christchurch</span>
+          </div>
+        </div>
+        <div class="about-text fade-up">
+          <p class="eyebrow">About A &amp; H Tiling</p>
+          <h2 class="section-title">Christchurch's Trusted<br>Tiling Specialists</h2>
+          <p>A &amp; H Tiling is a locally owned tiling business built on quality craftsmanship and honest, reliable service. We've been working across Christchurch for over a decade — doing bathrooms, kitchens, floors, outdoor spaces, and everything in between.</p>
+          <p>We take pride in getting the prep right, using quality materials, and leaving every job looking clean and finished. No shortcuts, no mess left behind — just solid work that lasts.</p>
+          <div class="check-list">
+            <div class="check-item">Fully experienced and qualified tilers</div>
+            <div class="check-item">Clear, honest pricing — no nasty surprises</div>
+            <div class="check-item">All wet areas correctly waterproofed</div>
+            <div class="check-item">Tidy worksite — we respect your home</div>
+            <div class="check-item">Available throughout greater Christchurch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="work">
+    <div class="container">
+      <p class="eyebrow fade-up">Our Work</p>
+      <h2 class="section-title fade-up">Recent Projects</h2>
+      <p class="section-body fade-up">A sample of tiling work completed across Christchurch — bathrooms, kitchens, floors, and outdoor areas.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-up">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=900&q=80" alt="Modern tiled bathroom — A & H Tiling Christchurch">
+        </div>
+        <div class="gallery-item fade-up">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Kitchen splashback tiling — A & H Tiling">
+        </div>
+        <div class="gallery-item fade-up">
+          <img src="https://images.unsplash.com/photo-1583845112239-97ef1341b271?auto=format&fit=crop&w=800&q=80" alt="Porcelain floor tiling — A & H Tiling Christchurch">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <p class="eyebrow fade-up">Google Reviews</p>
+      <h2 class="section-title fade-up">What Customers Say</h2>
+      <div class="rating-row fade-up">
+        <span class="rating-num">4.0</span>
+        <span class="stars">★★★★☆</span>
+        <span class="rating-sub">Google · Christchurch</span>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card fade-up">
+          <div class="review-top">
+            <div class="reviewer">
+              <div class="avatar" style="background:#4f8ef7;">SJ</div>
+              <div>
+                <span class="reviewer-name">Sarah J.</span>
+                <span class="reviewer-date">2 months ago</span>
+              </div>
+            </div>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">"Really happy with how the bathroom turned out. The tiling is clean and precise, and they tidied up everything when they were done. Would definitely use A &amp; H Tiling again."</p>
+        </div>
+        <div class="review-card fade-up">
+          <div class="review-top">
+            <div class="reviewer">
+              <div class="avatar" style="background:#22c55e;">MT</div>
+              <div>
+                <span class="reviewer-name">Mark T.</span>
+                <span class="reviewer-date">4 months ago</span>
+              </div>
+            </div>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">"Had them in for a kitchen splashback and laundry floor. Good communication, turned up when they said, and the finish is top quality. Highly recommend."</p>
+        </div>
+        <div class="review-card fade-up">
+          <div class="review-top">
+            <div class="reviewer">
+              <div class="avatar" style="background:#e97c3a;">LR</div>
+              <div>
+                <span class="reviewer-name">Linda R.</span>
+                <span class="reviewer-date">6 months ago</span>
+              </div>
+            </div>
+            <span class="review-stars">★★★★☆</span>
+          </div>
+          <p class="review-text">"Professional and thorough — waterproofed the shower properly before any tiling which gave me real confidence. The end result looks incredible. Very happy."</p>
+        </div>
+      </div>
+      <div class="reviews-cta fade-up">
+        <a href="review.html" class="btn-solid" style="display:inline-flex;">Leave a Review ★</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow fade-up">Get In Touch</p>
+          <h2 class="section-title fade-up">Ready to Transform<br>Your Space?</h2>
+          <p class="fade-up">Get a free, no-obligation quote for your tiling project. We'll talk through what you need and give you a clear, honest price.</p>
+          <div class="contact-detail fade-up">
+            <div class="detail-icon">📞</div>
+            <div>
+              <span class="detail-label">Phone</span>
+              <a href="tel:+64274962772" class="detail-val">+64 274 962 772</a>
+            </div>
+          </div>
+          <div class="contact-detail fade-up">
+            <div class="detail-icon">📍</div>
+            <div>
+              <span class="detail-label">Location</span>
+              <span class="detail-val">Christchurch, Canterbury, NZ</span>
+            </div>
+          </div>
+          <div class="contact-detail fade-up">
+            <div class="detail-icon">🕐</div>
+            <div>
+              <span class="detail-label">Hours</span>
+              <span class="detail-val">Mon–Fri: 7am–5pm &middot; Sat by arrangement</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrap fade-up">
+          <div class="success-banner" id="successBanner">
+            Thanks for getting in touch! We'll be in contact with your quote shortly.
+          </div>
+          <h3>Request a Free Quote</h3>
+          <form action="https://api.staticforms.xyz/submit" method="post">
+            <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6">
+            <input type="hidden" name="redirectTo" value="https://a-h-tiling-demo.vercel.app/?sent=true">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" name="firstName" placeholder="John" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" name="lastName" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="john@email.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" name="phone" placeholder="021 000 0000">
+            </div>
+            <div class="form-group">
+              <label>Type of Project</label>
+              <select name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option value="Bathroom Tiling">Bathroom Tiling</option>
+                <option value="Kitchen Splashback">Kitchen Splashback</option>
+                <option value="Floor Tiling">Floor Tiling</option>
+                <option value="Outdoor / Alfresco">Outdoor / Alfresco Tiling</option>
+                <option value="Waterproofing">Waterproofing</option>
+                <option value="Repairs & Regrouting">Repairs &amp; Regrouting</option>
+                <option value="Other">Other / Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tell Us About Your Project</label>
+              <textarea name="message" placeholder="Describe the area, size, tile type (if known), and your preferred timeline..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Enquiry &rarr;</button>
+            <p class="form-note">We'll get back to you within 1 business day.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">A <em>&</em> H Tiling</div>
+        <p>Christchurch's trusted tiling specialists</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-nav-title">Navigation</div>
+        <a href="#services">Services</a>
+        <a href="#work">Our Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="review.html">Leave a Review</a>
+      </div>
+      <div class="footer-contact-col">
+        <a href="tel:+64274962772">📞 +64 274 962 772</a>
+        <a href="#contact">Get a Free Quote &rarr;</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 A &amp; H Tiling. All rights reserved. Christchurch, NZ.</p>
+      <p>Built by Scaled Solutions</p>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('in'), idx * 70);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    // Success banner
+    if (window.location.search.includes('sent=true')) {
+      document.getElementById('successBanner').classList.add('show');
+    }
+  </script>
+</body>
+</html>
